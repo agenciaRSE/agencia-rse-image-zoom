@@ -4,7 +4,7 @@ Tags: image zoom, magnifier, hover zoom, woocommerce, elementor
 Requires at least: 5.6
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,7 @@ WooCommerce product zoom, without depending on WooCommerce or on the theme.
 * Optional on touch screens: press and drag.
 * "Hover zoom" switch on the image widgets of Elementor (Image and the v4 atomic Image), the block editor (Image block), WPBakery (Single Image) and Beaver Builder (Photo).
 * Use any class or selector, not only `lupa`: set it in the settings, for example `.lupa, .zoom`.
-* Settings in *Settings > OpenVault Image Zoom*.
+* Settings in *OpenVault > Image Zoom*.
 
 "Lupa" is Spanish for magnifying glass.
 
@@ -68,7 +68,7 @@ The plugin makes no external requests and stores no visitor data.
 1. Install the plugin from *Plugins > Add New*, or upload the `agencia-rse-image-zoom` folder to `/wp-content/plugins/`.
 2. Activate it.
 3. Add the `lupa` class to an image or to the block that wraps it.
-4. Optional: adjust the mode and zoom level in *Settings > OpenVault Image Zoom*.
+4. Optional: adjust the mode and zoom level in *OpenVault > Image Zoom*.
 
 == Frequently Asked Questions ==
 
@@ -95,6 +95,9 @@ don't need it.
 4. Elementor: the Hover zoom switch on the Image widget. The block editor, WPBakery and Beaver Builder have the same switch.
 
 == Changelog ==
+
+= 1.6.1 =
+* The settings now live in the OpenVault menu, together with the other OpenVault plugins. Old links keep working.
 
 = 1.6.0 =
 * New "Hover zoom" switch on the image widgets of Elementor (Image and atomic Image), the block editor (Image block), WPBakery (Single Image) and Beaver Builder (Photo).

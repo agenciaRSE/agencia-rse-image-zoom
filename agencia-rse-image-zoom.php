@@ -3,7 +3,7 @@
  * Plugin Name:       OpenVault Image Zoom
  * Plugin URI:        https://openvault.pro
  * Description:       WooCommerce-style hover zoom for any image in any theme. Add the <code>lupa</code> CSS class to the image or to the block that wraps it (Elementor widget, WPBakery element, etc.).
- * Version:           1.6.0
+ * Version:           1.6.1
  * Requires at least: 5.6
  * Requires PHP:      7.2
  * Author:            OpenVault
@@ -17,7 +17,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AGRSE_ZOOM_VERSION', '1.6.0' );
+require_once __DIR__ . '/includes/openvault-menu.php';
+
+define( 'AGRSE_ZOOM_VERSION', '1.6.1' );
 define( 'AGRSE_ZOOM_FILE', __FILE__ );
 define( 'AGRSE_ZOOM_URL', plugin_dir_url( __FILE__ ) );
 define( 'AGRSE_ZOOM_PATH', plugin_dir_path( __FILE__ ) );
