@@ -1,0 +1,62 @@
+##
+# Checks that the plugin can be activated on current and upcoming versions of WordPress without fataling.
+#
+# Runs the smoke test WordPress core runs against the most popular plugins in the directory
+# (tools/plugin-compatibility/test-plugins.sh in WordPress/wordpress-develop), based on
+# https://gist.github.com/adamsilverstein/6344a232176eb459574ca24a1b825ab5
+#
+# "repo" tests the code in this repository; "wporg" tests the release published on WordPress.org.
+##
+name: WordPress compatibility
+
+on:
+  push:
+    branches: [ ci/wordpress-compatibility ]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+env:
+  PLUGIN_SLUG: agencia-rse-image-zoom
+
+jobs:
+  smoke-test:
+    name: ${{ matrix.source }} · WP ${{ matrix.wp }} · ${{ matrix.php }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [ repo, wporg ]
+        wp: [ latest, nightly ]
+        php: [ cli-php8.5, cli-php8.2 ]
+
+    steps:
+      - name: Check out the plugin
+        if: matrix.source == 'repo'
+        uses: actions/checkout@v7
+        with:
+          path: plugins/${{ env.PLUGIN_SLUG }}
+          persist-credentials: false
+
+      - name: Check out the compatibility script
+        uses: actions/checkout@v7
+        with:
+          repository: WordPress/wordpress-develop
+          path: wordpress-develop
+          sparse-checkout: tools/plugin-compatibility
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Activate and load the plugin
+        env:
+          WP_VERSION: ${{ matrix.wp }}
+          PHP_IMAGE: wordpress:${{ matrix.php }}
+          SOURCE: ${{ matrix.source }}
+        run: |
+          args=( --wp-version="${WP_VERSION}" --php-image="${PHP_IMAGE}" )
+          if [ "${SOURCE}" = repo ]; then args+=( --fixtures="${GITHUB_WORKSPACE}/plugins" ); fi
+          wordpress-develop/tools/plugin-compatibility/test-plugins.sh "${args[@]}" "${PLUGIN_SLUG}"
